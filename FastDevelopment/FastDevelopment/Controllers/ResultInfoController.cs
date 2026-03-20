@@ -1,0 +1,18 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using System.Web.Mvc;
+
+namespace FastDevelopment.Controllers
+{
+    public class ResultInfoController : Controller
+    {
+        //
+        // GET: /ResultInfo/
+        public ActionResult Index()
+        {
+            return View();
+        }
+	}
+}

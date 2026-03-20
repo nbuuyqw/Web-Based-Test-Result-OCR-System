@@ -1,0 +1,479 @@
+﻿<!doctype html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang=""> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8" lang=""> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9" lang=""> <![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js" lang="en">
+<!--<![endif]-->
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>欢迎使用自动化二次压降检测仪检定系统</title>
+    <meta name="description" content="HTML5">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="apple-touch-icon" href="apple-icon.png">
+    <link rel="shortcut icon" href="favicon.ico">
+
+    <link rel="stylesheet" href="vendors/bootstrap/dist/css/bootstrap.min.css">
+    <link href="vendors/bootstrap/bootstrap-table/bootstrap-table.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="vendors/font-awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" href="vendors/themify-icons/css/themify-icons.css">
+    <link rel="stylesheet" href="vendors/flag-icon-css/css/flag-icon.min.css">
+    <link rel="stylesheet" href="vendors/selectFX/css/cs-skin-elastic.css">
+    <link rel="stylesheet" href="vendors/datatables.net-bs4/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" href="vendors/datatables.net-buttons-bs4/css/buttons.bootstrap4.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="vendors/bootstrap/bootstrap-sweetalert/sweetalert.css" rel="stylesheet" />
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800' rel='stylesheet' type='text/css'>
+</head>
+<body>
+    <!-- Left Panel -->
+    <aside id="left-panel" class="left-panel">
+        <nav class="navbar navbar-expand-sm navbar-default">
+            <div class="navbar-header">
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-menu" aria-controls="main-menu" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fa fa-bars"></i>
+                </button>
+                <a class="navbar-brand" href="./">仪器测试</a>
+                <a class="navbar-brand hidden" href="./">T</a>
+            </div>
+            <div id="main-menu" class="main-menu collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li>
+                        <a href="index.html"> <strong style="font-size:18px;"><i class="menu-icon fa fa-table"></i>首页 </strong></a>
+                    </li>
+                    <li>
+                        <a href="testprepare.html"> <strong style="font-size:18px;"><i class="menu-icon fa fa-table"></i>测试准备 </strong></a>
+                    </li>
+                    <li>
+                        <a href="testing.html"> <strong style="font-size:18px;"><i class="menu-icon fa fa-table"></i>测试中 </strong></a>
+                    </li>
+                    <li>
+                        <a href="testcompleted.html"> <strong style="font-size:18px;"><i class="menu-icon fa fa-table"></i>测试完成 </strong></a>
+                    </li>
+                </ul>
+            </div><!-- /.navbar-collapse -->
+        </nav>
+    </aside><!-- /#left-panel -->
+    <!-- Left Panel -->
+    <!-- Right Panel -->
+    <div id="right-panel" class="right-panel">
+        <!-- Header-->
+        <header id="header" class="header">
+            <div class="header-menu">
+                <div class="col-sm-7">
+                    <a id="menuToggle" class="menutoggle pull-left"><i class="fa fa fa-tasks"></i></a>
+                </div>
+            </div>
+        </header><!-- /header -->
+        <!-- Header-->
+        <div class="breadcrumbs">
+            <div class="col-sm-4">
+                <div class="page-header float-left">
+                    <div class="page-title">
+                        <h1>测试准备</h1>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-8">
+                <div class="page-header float-right">
+                    <div class="page-title">
+                        <ol class="breadcrumb text-right">
+                            <li><a href="#">测试准备</a></li>
+                            <li><a href="#">表格</a></li>
+                            <li class="active">数据</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="content mt-3">
+            <div class="animated fadeIn">
+                <div class="row" style="padding-bottom:10px;">
+                    <div class="col-sm-4">
+                        <button id="btnAddDevice" data-view-width="75" data-view-height="100" class="btn btn-primary btn-sm" onclick="addDevice()"><i class="fa fa-plus"></i> 添加设备信息</button>
+                        <button id="btnAddTest" data-view-width="75" data-view-height="100" class="btn btn-primary btn-sm" onclick="addTest()"><i class="fa fa-plus"></i> 添加测试信息</button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong class="card-title">数据列表</strong>
+                            </div>
+                            <div class="card-body">
+                                <table id="tabledata" data-classes="table table-hover table-condensed" data-striped="true"></table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div><!-- .animated -->
+        </div><!-- .content -->
+
+    </div><!-- /#right-panel -->
+    <!-- Right Panel -->
+
+
+    <div class="modal fade" id="myModalDevice" tabindex="-1" role="dialog" aria-labelledby="myModalDeviceLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="myModalDeviceLabel">Medium Modal</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="card-body card-block">
+                            <form id="deviceForm" action="" method="post" enctype="multipart/form-data" class="form-horizontal">
+                                <div class="row form-group">
+                                    <div class="col col-md-3" style="text-align:right;"><label for="DeviceID" class=" form-control-label">编号：</label></div>
+                                    <div class="col-12 col-md-8"><input type="text" id="DeviceID" name="DeviceID" placeholder="编号" class="form-control"><small class="form-text text-muted">请输入编号</small></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-3" style="text-align:right;"><label for="DeviceName" class=" form-control-label">名称：</label></div>
+                                    <div class="col-12 col-md-8"><input type="text" id="DeviceName" name="DeviceName" placeholder="名称" class="form-control"><small class="help-block form-text">请输入名称</small></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-3" style="text-align:right;"><label for="Manufactor" class=" form-control-label">厂家：</label></div>
+                                    <div class="col-12 col-md-8"><input type="text" id="Manufactor" name="Manufactor" placeholder="厂家" class="form-control"><small class="help-block form-text">请输入厂家</small></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-3" style="text-align:right;"><label for="ProduceDate" class=" form-control-label">生产日期：</label></div>
+                                    <div class="col-12 col-md-8"><input type="date" id="ProduceDate" name="ProduceDate" placeholder="生产日期" class="form-control"><small class="help-block form-text">请选择生产日期</small></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-3" style="text-align:right;"><label for="ProductionPlace" class=" form-control-label">产地：</label></div>
+                                    <div class="col-12 col-md-8"><input type="text" id="ProductionPlace" name="ProductionPlace" placeholder="产地" class="form-control"><small class="help-block form-text">请输入产地</small></div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="submitDevice()">确定</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="myModalTest" tabindex="-1" role="dialog" aria-labelledby="myModalTestLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="myModalTestLabel">Medium Modal</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="card-body card-block">
+                            <form id="testForm" action="" method="post" enctype="multipart/form-data" class="form-horizontal">
+                                <div class="row form-group">
+                                    <div class="col col-md-3" style="text-align:right;"><label for="TestID" class=" form-control-label">TestID：</label></div>
+                                    <div class="col-12 col-md-8"><input type="text" id="TestID" name="TestID" placeholder="TestID" class="form-control"><small class="form-text text-muted">请输入TestID</small></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-3" style="text-align:right;"><label for="DeviceID" class=" form-control-label">设备编号：</label></div>
+                                    <div class="col-12 col-md-8"><input type="text" id="DeviceID" name="DeviceID" placeholder="设备编号" class="form-control"><small class="help-block form-text">请输入设备编号</small></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-3" style="text-align:right;"><label for="ProjectType" class=" form-control-label">项目类型：</label></div>
+                                    <div class="col-12 col-md-8">
+                                        <select name="ProjectType" id="ProjectType" class="form-control">
+                                            <option value="">请选择</option>
+                                            <option value="PT1">PT1</option>
+                                            <option value="PT2">PT2</option>
+                                            <option value="CT1">CT1</option>
+                                            <option value="CT2">CT2</option>
+                                        </select><small class="help-block form-text">请选择项目类型</small>
+                                    </div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-3" style="text-align:right;"><label for="GearPosition" class=" form-control-label">档位：</label></div>
+                                    <div class="col-12 col-md-8"><input type="text" id="GearPosition" name="GearPosition" placeholder="档位" class="form-control"><small class="help-block form-text">请输入档位</small></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-3" style="text-align:right;"><label for="Percentage" class=" form-control-label">百分比：</label></div>
+                                    <div class="col-12 col-md-8"><input type="text" id="Percentage" name="Percentage" placeholder="百分比" class="form-control"><small class="help-block form-text">请输入百分比</small></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-3" style="text-align:right;"><label for="DataMax" class=" form-control-label">上限：</label></div>
+                                    <div class="col-12 col-md-8"><input type="text" id="DataMax" name="DataMax" placeholder="上限" class="form-control"><small class="help-block form-text">请输入上限</small></div>
+                                </div>
+                                <div class="row form-group">
+                                    <div class="col col-md-3" style="text-align:right;"><label for="DataMin" class=" form-control-label">下限：</label></div>
+                                    <div class="col-12 col-md-8"><input type="text" id="DataMin" name="DataMin" placeholder="下限" class="form-control"><small class="help-block form-text">请输入下限</small></div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="submitTest()">确定</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="waitingModal" class="modal bs-modal" role="dialog" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    正在处理，请耐心等待...
+                    <div class="loadEffect">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="vendors/jquery/dist/jquery.js"></script>
+    <script src="vendors/jquery/dist/jquery.min.js"></script>
+    <script src="vendors/bootstrap/dist/js/bootstrap.min.js"></script>
+    <script src="vendors/bootstrap/dist/js/bootstrap.js"></script>
+    <script src="vendors/popper.js/dist/umd/popper.min.js"></script>
+
+    <!--<script src="assets/js/main.js"></script>-->
+    <script src="vendors/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="vendors/datatables.net-bs4/js/dataTables.bootstrap4.min.js"></script>
+    <script src="vendors/datatables.net-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="vendors/datatables.net-buttons-bs4/js/buttons.bootstrap4.min.js"></script>
+    <!--<script src="vendors/jszip/dist/jszip.min.js"></script>
+    <script src="vendors/pdfmake/build/pdfmake.min.js"></script>
+    <script src="vendors/pdfmake/build/vfs_fonts.js"></script>
+    <script src="vendors/datatables.net-buttons/js/buttons.html5.min.js"></script>
+    <script src="vendors/datatables.net-buttons/js/buttons.print.min.js"></script>
+    <script src="vendors/datatables.net-buttons/js/buttons.colVis.min.js"></script>-->
+    <script src="assets/js/init-scripts/data-table/datatables-init.js"></script>
+    <script src="vendors/bootstrap/bootstrap-sweetalert/sweetalert.min.js"></script>
+    <script src="vendors/bootstrap/bootstrap-table/bootstrap-table.min.js"></script>
+    <script src="vendors/bootstrap/bootstrap-table/bootstrap-table-locale-all.js"></script>
+    <script src="assets/js/autoform.js"></script>
+    <script type="text/javascript">
+        $(function () {
+
+            $('#menuToggle').on('click', function (event) {
+                $('body').toggleClass('open');
+            });
+
+            doSerach();
+        });
+
+        jQuery(document).ready(function ($) {
+
+        });
+
+
+        var initTable = function () {
+            var $table = $('#tabledata').bootstrapTable({
+                pagination: false,
+                striped: false,
+                sidePagination: 'server',
+                url: "/TestInfo/GetAll?TestState=测试准备",
+                //pageNumber: 1,                       //初始化加载第一页，默认第一页
+                //pageSize: 10,
+                height: 600,
+                queryParams: function (param) {
+                    //param.TestID = $('#TestID').val();
+                    return param;
+                },
+                onRefresh: function () {
+                    $('#tabledata').bootstrapTable("removeAll");
+                },
+                columns: [
+                    { field: 'TestID', align: 'center', halign: 'center', title: 'TestID', valign: 'middle' },
+                    { field: 'DeviceID', align: 'center', halign: 'center', title: '设备编号', valign: 'middle' },
+                    { field: 'ProjectType', align: 'center', halign: 'center', title: '项目类型', valign: 'middle' },
+                    { field: 'GearPosition', align: 'center', halign: 'center', title: '档位', valign: 'middle' },
+                    { field: 'Percentage', align: 'center', halign: 'center', title: '百分比', valign: 'middle' },
+                    { field: 'DataMax', align: 'center', halign: 'center', title: '上限', valign: 'middle' },
+                    { field: 'DataMin', align: 'center', halign: 'center', title: '下限', valign: 'middle' },
+                    {
+                        field: 'Operation',
+                        title: '操作',
+                        align: 'center',
+                        halign: 'center',
+                        formatter: function (value, row) {
+                            var btnHtml = '';
+                            btnHtml += '<button id="btnUpdate" class="btn btn-info btn-sm" onclick="openUpdate(&quot;' + row.TestID + '&quot;)" ><i class="fa fa-pencil-square-o"></i> 修改</button>';
+
+                            btnHtml += '&nbsp;&nbsp;';
+                            btnHtml += '<button id="btnView" class="btn btn-success btn-sm" onclick="finish(&quot;' + row.TestID + '&quot;)"><i class="fa fa-file-text-o"></i>  完成</button>';
+                            btnHtml += '&nbsp;&nbsp;';
+                            //删除！！！！
+                            btnHtml += '<button id="btnDel" class="btn btn-success btn-sm" onclick="delete(&quot;' + row.TestID + '&quot;)"><i class="fa fa-file-text-o"></i>  删除</button>';
+                            btnHtml += '&nbsp;&nbsp;';
+                            return btnHtml;
+                        }
+                    }
+                ]
+            });
+        };
+
+
+        function doSerach() {
+            $("#tabledata").bootstrapTable('destroy');
+            initTable();
+        }
+
+        function addDevice() {
+
+            $("#deviceForm #DeviceID").val("");
+            $("#deviceForm #DeviceName").val("");
+            $("#deviceForm #Manufactor").val("");
+            $("#deviceForm #ProductionPlace").val("");
+            $("#deviceForm #ProduceDate").val("");
+
+            $('#myModalDeviceLabel').text("添加设备信息");
+            $('#myModalDevice').modal('show');
+        }
+
+        function addTest() {
+            isEditTest = false;
+
+            $("#testForm #TestID").val("");
+            $("#testForm #DeviceID").val("");
+            $("#testForm #ProjectType").val("");
+            $("#testForm #GearPosition").val("");
+            $("#testForm #Percentage").val("");
+            $("#testForm #DataMax").val("");
+            $("#testForm #DataMin").val("");
+
+            $('#myModalTestLabel').text("添加测试信息");
+            $('#myModalTest').modal('show');
+        }
+
+        function submitDevice() {
+            $('#waitingModal').modal('show');
+
+            var deviceName = $("#deviceForm #DeviceName").val();
+            if (deviceName == "") {
+                swal("提示", "设备名称不能为空!", "warning");
+                return;
+            }
+
+            var postData = $("#deviceForm").serializeArray();
+
+            console.log(postData);
+
+            $.ajax({
+                url: "/DeviceInfo/AddDevice",
+                type: "post",
+                data: postData,
+                success: function (result) {
+                    $('#waitingModal').modal('hide');
+                    if (result.success) {
+                        swal("提示", "设备添加成功!", "success");
+                        $('#myModalDevice').modal('hide');
+                    }
+                    else {
+                        console.log(result.message);
+                        swal("错误", "设备添加失败: " + result.message, "error");
+                    }
+                }
+            });
+
+        }
+
+        function submitTest() {
+            $('#waitingModal').modal('show');
+
+            var deviceID = $("#testForm #DeviceID").val();
+            if (deviceID == "") {
+                swal("提示", "设备编号不能为空!", "warning");
+                return;
+            }
+
+            var postData = $("#testForm").serializeArray();
+
+            console.log(postData);
+
+            var strUrl = "";
+            if (isEditTest) {
+                strUrl = "/TestInfo/UpdateTest";
+            }
+            else {
+                strUrl = "/TestInfo/AddTest";
+            }
+
+            $.ajax({
+                url: strUrl,
+                type: "post",
+                data: postData,
+                success: function (result) {
+                    $('#waitingModal').modal('hide');
+                    if (result.success) {
+                        doSerach();
+                        swal("提示", "测试信息保存成功!", "success");
+                        $('#myModalTest').modal('hide');
+                    }
+                    else {
+                        console.log(result.message);
+                        swal("错误", "测试信息保存失败: " + result.message, "error");
+                    }
+                }
+            });
+        }
+
+        var isEditTest = false;
+        function openUpdate(strid) {
+            $('#waitingModal').modal('show');
+
+            $.post('/TestInfo/Get', { id: strid }, function (result) {
+                $('#waitingModal').modal('hide');
+                if (result.success) {
+                    isEditTest = true;
+                    autoform.fillForm('testForm', result.data);
+                    $('#myModalTestLabel').text("修改测试信息");
+                    $('#myModalTest').modal('show');
+                }
+                else {
+                    swal("错误", "获取测试信息失败: " + result.message, "error");
+                }
+            });
+        }
+
+
+        function finish(strid) {
+            $('#waitingModal').modal('show');
+
+            $.ajax({
+                url: "/TestInfo/CompleteTest",
+                type: "post",
+                data: {
+                    id: strid,
+                    testState: "测试中"
+                },
+                success: function (result) {
+                    $('#waitingModal').modal('hide');
+                    if (result.success) {
+                        doSerach();
+                        swal("提示", "成功!", "success");
+                    }
+                    else {
+                        console.log(result.message);
+                        swal("错误", "失败: " + result.message, "error");
+                    }
+                }
+            });
+        }
+
+
+    </script>
+</body>
+</html>

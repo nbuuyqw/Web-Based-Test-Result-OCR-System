@@ -1,0 +1,209 @@
+﻿<!doctype html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7" lang=""> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8" lang=""> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9" lang=""> <![endif]-->
+<!--[if gt IE 8]><!-->
+<html class="no-js" lang="en">
+<!--<![endif]-->
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>欢迎使用自动化二次压降检测仪检定系统</title>
+    <meta name="description" content="HTML5">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="apple-touch-icon" href="apple-icon.png">
+    <link rel="shortcut icon" href="favicon.ico">
+
+    <link rel="stylesheet" href="vendors/bootstrap/dist/css/bootstrap.min.css">
+    <link href="vendors/bootstrap/bootstrap-table/bootstrap-table.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="vendors/font-awesome/css/font-awesome.min.css">
+    <link rel="stylesheet" href="vendors/themify-icons/css/themify-icons.css">
+    <link rel="stylesheet" href="vendors/flag-icon-css/css/flag-icon.min.css">
+    <link rel="stylesheet" href="vendors/selectFX/css/cs-skin-elastic.css">
+    <link rel="stylesheet" href="vendors/datatables.net-bs4/css/dataTables.bootstrap4.min.css">
+    <link rel="stylesheet" href="vendors/datatables.net-buttons-bs4/css/buttons.bootstrap4.min.css">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="vendors/bootstrap/bootstrap-sweetalert/sweetalert.css" rel="stylesheet" />
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,600,700,800' rel='stylesheet' type='text/css'>
+</head>
+<body>
+    <!-- Left Panel -->
+    <aside id="left-panel" class="left-panel">
+        <nav class="navbar navbar-expand-sm navbar-default">
+            <div class="navbar-header">
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-menu" aria-controls="main-menu" aria-expanded="false" aria-label="Toggle navigation">
+                    <i class="fa fa-bars"></i>
+                </button>
+                <a class="navbar-brand" href="./">仪器测试</a>
+                <a class="navbar-brand hidden" href="./">T</a>
+            </div>
+            <div id="main-menu" class="main-menu collapse navbar-collapse">
+                <ul class="nav navbar-nav">
+                    <li>
+                        <a href="index.html"> <strong style="font-size:18px;"><i class="menu-icon fa fa-table"></i>首页 </strong></a>
+                    </li>
+                    <li>
+                        <a href="testprepare.html"> <strong style="font-size:18px;"><i class="menu-icon fa fa-table"></i>测试准备 </strong></a>
+                    </li>
+                    <li>
+                        <a href="testing.html"> <strong style="font-size:18px;"><i class="menu-icon fa fa-table"></i>测试中 </strong></a>
+                    </li>
+                    <li>
+                        <a href="testcompleted.html"> <strong style="font-size:18px;"><i class="menu-icon fa fa-table"></i>测试完成 </strong></a>
+                    </li>
+                </ul>
+            </div><!-- /.navbar-collapse -->
+        </nav>
+    </aside><!-- /#left-panel -->
+    <!-- Left Panel -->
+    <!-- Right Panel -->
+    <div id="right-panel" class="right-panel">
+        <!-- Header-->
+        <header id="header" class="header">
+            <div class="header-menu">
+                <div class="col-sm-7">
+                    <a id="menuToggle" class="menutoggle pull-left"><i class="fa fa fa-tasks"></i></a>
+                </div>
+            </div>
+        </header><!-- /header -->
+        <!-- Header-->
+        <div class="breadcrumbs">
+            <div class="col-sm-4">
+                <div class="page-header float-left">
+                    <div class="page-title">
+                        <h1>测试完成</h1>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-8">
+                <div class="page-header float-right">
+                    <div class="page-title">
+                        <ol class="breadcrumb text-right">
+                            <li><a href="#">测试完成</a></li>
+                            <li><a href="#">表格</a></li>
+                            <li class="active">数据</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="content mt-3">
+            <div class="animated fadeIn">
+                <div class="row" style="padding-bottom:10px;">
+                    <div class="col-md-2">
+                    </div>
+                    <div class="col-md-8" style="text-align:center;">
+                        <label for="TestIDKey">TestID：</label><input type="text" id="TestIDKey" name="TestIDKey" placeholder="TestID">
+                        <label for="DeviceIDKey" style="margin-left:20px;">设备编号：</label><input type="text" id="DeviceIDKey" name="DeviceIDKey" placeholder="设备编号">
+                        <label for="ManufactorKey" style="margin-left:20px;">厂家：</label><input type="text" id="ManufactorKey" name="ManufactorKey" placeholder="厂家">
+                        <button id="btnQuery" data-view-width="75" data-view-height="100" class="btn btn-primary btn-sm" style="margin-left:20px;" onclick="doSerach()"><i class="fa fa-search"></i> 查询</button>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <strong class="card-title">数据列表</strong>
+                            </div>
+                            <div class="card-body">
+                                <table id="tabledata" data-classes="table table-hover table-condensed" data-striped="true"></table>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div><!-- .animated -->
+        </div><!-- .content -->
+
+    </div><!-- /#right-panel -->
+    <!-- Right Panel -->
+
+
+    <script src="vendors/jquery/dist/jquery.js"></script>
+    <script src="vendors/jquery/dist/jquery.min.js"></script>
+    <script src="vendors/bootstrap/dist/js/bootstrap.min.js"></script>
+    <!--<script src="vendors/popper.js/dist/umd/popper.min.js"></script>-->
+    <!--<script src="assets/js/main.js"></script>-->
+    <!--<script src="vendors/datatables.net/js/jquery.dataTables.min.js"></script>
+    <script src="vendors/datatables.net-bs4/js/dataTables.bootstrap4.min.js"></script>
+    <script src="vendors/datatables.net-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="vendors/datatables.net-buttons-bs4/js/buttons.bootstrap4.min.js"></script>
+    <script src="vendors/jszip/dist/jszip.min.js"></script>
+    <script src="vendors/pdfmake/build/pdfmake.min.js"></script>
+    <script src="vendors/pdfmake/build/vfs_fonts.js"></script>
+    <script src="vendors/datatables.net-buttons/js/buttons.html5.min.js"></script>
+    <script src="vendors/datatables.net-buttons/js/buttons.print.min.js"></script>
+    <script src="vendors/datatables.net-buttons/js/buttons.colVis.min.js"></script>
+    <script src="assets/js/init-scripts/data-table/datatables-init.js"></script>-->
+    <script src="vendors/bootstrap/bootstrap-sweetalert/sweetalert.min.js"></script>
+    <script src="vendors/bootstrap/bootstrap-table/bootstrap-table.min.js"></script>
+    <script src="vendors/bootstrap/bootstrap-table/bootstrap-table-locale-all.js"></script>
+    <script src="assets/js/autoform.js"></script>
+    <script type="text/javascript">
+        $(function () {
+            doSerach();
+        });
+
+        jQuery(document).ready(function ($) {
+
+        });
+
+        var initTable = function () {
+            var $table = $('#tabledata').bootstrapTable({
+                pagination: false,
+                striped: false,
+                sidePagination: 'server',
+                url: "/TestInfo/GetAll?TestState=测试完成",
+                //pageNumber: 1,                       //初始化加载第一页，默认第一页
+                //pageSize: 10,
+                height: 600,
+                queryParams: function (param) {
+                    param.TestID = $('#TestIDKey').val();
+                    param.DeviceID = $('#DeviceIDKey').val();
+                    param.Manufactor = $('#ManufactorKey').val();
+                    return param;
+                },
+                onRefresh: function () {
+                    $('#tabledata').bootstrapTable("removeAll");
+                },
+                columns: [
+                    { field: 'TestID', align: 'center', halign: 'center', title: 'TestID', valign: 'middle' },
+                    { field: 'DeviceID', align: 'center', halign: 'center', title: '设备编号', valign: 'middle' },
+                    { field: 'ProjectType', align: 'center', halign: 'center', title: '项目类型', valign: 'middle' },
+                    { field: 'GearPosition', align: 'center', halign: 'center', title: '档位', valign: 'middle' },
+                    { field: 'Percentage', align: 'center', halign: 'center', title: '百分比', valign: 'middle' },
+                    { field: 'DataMax', align: 'center', halign: 'center', title: '上限', valign: 'middle' },
+                    { field: 'DataMin', align: 'center', halign: 'center', title: '下限', valign: 'middle' },
+
+                    { field: 'Temprature', align: 'center', halign: 'center', title: '温度', valign: 'middle' },
+                    { field: 'Humidity', align: 'center', halign: 'center', title: '湿度', valign: 'middle' },
+                    { field: 'SecondaryVoltage', align: 'center', halign: 'center', title: '二次电压', valign: 'middle' },
+                    { field: 'Tanφ', align: 'center', halign: 'center', title: 'Tanφ', valign: 'middle' },
+
+                    {
+                        field: 'Operation',
+                        title: '操作',
+                        align: 'center',
+                        halign: 'center',
+                        formatter: function (value, row) {
+                            var btnHtml = '';
+                            btnHtml += '<button id="btnView" class="btn btn-success btn-sm" onclick="print(&quot;' + row.TestID + '&quot;)"><i class="fa fa-print"></i>  打印</button>';
+                            return btnHtml;
+                        }
+                    }
+                ]
+            });
+        };
+
+        function doSerach() {
+            $("#tabledata").bootstrapTable('destroy');
+            initTable();
+        }
+
+        function print(strid) {
+            window.open("testprint.html?id=" + strid, "_blank");
+        }
+
+    </script>
+</body>
+</html>
